@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* ערכות צבעים: מתחלפות לפי data-theme על <html> */
+:root,
+[data-theme="forest"] {
+  --dark: #1f4d3a; --soft: #d8e8b2; --bg: #f4f4ee; --card: #ffffff;
+  --ink: #16221c; --muted: #5c6860; --line: #e4e6dc; --warn-bg: #fbe6d8; --warn: #9a4a1f;
+}
+[data-theme="ink"] {
+  --dark: #232b3b; --soft: #ebd9a6; --bg: #f5f4f1; --card: #ffffff;
+  --ink: #151a24; --muted: #5d6372; --line: #e6e4de; --warn-bg: #fbe6d8; --warn: #9a4a1f;
+}
+[data-theme="sand"] {
+  --dark: #3d2f2a; --soft: #f1d6c4; --bg: #f8f3ee; --card: #ffffff;
+  --ink: #231a16; --muted: #6a5b53; --line: #eadfd6; --warn-bg: #f6e3a8; --warn: #6e5000;
+}
+[data-theme="joy"] {
+  --dark: #6a2c9e; --soft: #ffc3e3; --bg: #fff5fa; --card: #ffffff;
+  --ink: #2a1038; --muted: #6b5578; --line: #f2ddea; --warn-bg: #ffe9a8; --warn: #6b4a00;
+}
+
+@theme inline {
+  --color-dark: var(--dark);
+  --color-soft: var(--soft);
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-heebo), system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-heebo), system-ui, sans-serif;
+}
