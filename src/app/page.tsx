@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createWorkspace, signOut } from "./actions";
-import { CoachShell } from "@/components/Shell";
+import { CoachDashboard } from "@/components/CoachDashboard";
 import { ClientHome } from "@/components/ClientHome";
 
 export const instant = false; // דף אישי: תמיד דינמי
@@ -35,30 +35,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
   if (member) {
     const workspace = (member.coaches as unknown as { name: string } | null)?.name ?? "";
-    const { count } = await supabase
-      .from("clients")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "active");
-    const hour = new Date().getHours();
-    const greeting = hour < 12 ? "בוקר טוב" : hour < 18 ? "צהריים טובים" : "ערב טוב";
-
-    return (
-      <CoachShell workspace={workspace} userName={displayName}>
-        <h1 className="text-3xl font-bold">{greeting}, {displayName}.</h1>
-        <p className="mt-1 text-sm text-muted">הנה מה שקורה אצל המתאמנים שלך.</p>
-        <section className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
-          <div className="rounded-2xl border border-line bg-card p-5">
-            <span className="text-sm text-muted">מתאמנים פעילים</span>
-            <div className="mt-1 text-4xl font-bold">{count ?? 0}</div>
-          </div>
-        </section>
-        {(count ?? 0) === 0 && (
-          <p className="mt-6 rounded-2xl border border-dashed border-muted p-6 text-muted">
-            עוד אין מתאמנים. עבור ל&quot;המתאמנים שלי&quot; כדי להוסיף את הראשון.
-          </p>
-        )}
-      </CoachShell>
-    );
+    return <CoachDashboard supabase={supabase} workspace={workspace} userName={displayName} />;
   }
 
   // מתאמן: קישור הכרטיס לפי מייל מאומת

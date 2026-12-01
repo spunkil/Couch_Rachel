@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireCoach } from "@/lib/coach";
 import { CoachShell } from "@/components/Shell";
+import { sessionStatusLabels } from "@/lib/session-meta";
 import { cancelScheduled, createProgram, scheduleWorkout, updateContact, updateScheduled } from "./actions";
 
 export const instant = false;
@@ -20,12 +21,19 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/c
   const { data: c } = await supabase.from("clients").select("*").eq("id", id).maybeSingle();
   if (!c) notFound();
 
-  const [{ data: programs }, { data: scheduled }, { data: templates }] = await Promise.all([
+  const [{ data: programs }, { data: scheduled }, { data: templates }, { data: sessions }, { data: doneEx }] = await Promise.all([
     supabase.from("programs").select("id, name, weeks, start_date, status").eq("client_id", id).eq("status", "active").order("created_at", { ascending: false }),
     supabase.from("scheduled_workouts").select("id, name, planned_date, is_flexible, status").eq("client_id", id)
       .order("planned_date", { ascending: true, nullsFirst: false }),
     supabase.from("workout_templates").select("id, name").is("archived_at", null).order("name"),
+    supabase.from("workout_sessions").select("id, name, status, performed_at").eq("client_id", id).order("performed_at", { ascending: false }).limit(10),
+    supabase.from("session_exercises").select("exercise_id, session_id").eq("client_id", id).in("status", ["as_planned", "partial", "modified", "substituted"]),
   ]);
+  const exCount = new Map<string, number>();
+  (doneEx ?? []).forEach((e) => exCount.set(e.exercise_id, (exCount.get(e.exercise_id) ?? 0) + 1));
+  const { data: exNames } = exCount.size
+    ? await supabase.from("exercises").select("id, name").in("id", [...exCount.keys()]).order("name")
+    : { data: [] as { id: string; name: string }[] };
   const program = programs?.[0];
 
   const details = [
@@ -130,6 +138,34 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/c
             {(templates ?? []).length === 0 && (
               <p className="mt-3 text-sm text-muted">אין עדיין אימונים. <Link href="/workouts" className="font-bold underline">צור אימון</Link> כדי לשייך.</p>
             )}
+          </section>
+          <section className="rounded-2xl border border-line bg-card p-6">
+            <h2 className="text-lg font-bold">אימונים שבוצעו</h2>
+            {(sessions ?? []).length === 0 && <p className="mt-3 text-sm text-muted">עוד לא בוצעו אימונים.</p>}
+            <ul className="mt-2">
+              {(sessions ?? []).map((x) => (
+                <li key={x.id}>
+                  <Link href={`/session/${x.id}`} className="flex min-h-12 items-center justify-between gap-3 border-b border-line py-3 last:border-b-0">
+                    <span><b>{x.name}</b><span className="block text-xs text-muted">{fmt(x.performed_at)}</span></span>
+                    <span className={`rounded-full px-3 py-0.5 text-xs font-semibold ${x.status === "partial" ? "bg-warn-bg text-warn" : "bg-soft text-dark"}`}>{sessionStatusLabels[x.status]}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="rounded-2xl border border-line bg-card p-6">
+            <h2 className="text-lg font-bold">היסטוריית תרגילים</h2>
+            {(exNames ?? []).length === 0 && <p className="mt-3 text-sm text-muted">ההיסטוריה תתחיל להיבנות אחרי האימון הראשון.</p>}
+            <ul className="mt-2">
+              {(exNames ?? []).map((e) => (
+                <li key={e.id}>
+                  <Link href={`/clients/${id}/exercises/${e.id}`} className="flex min-h-12 items-center justify-between gap-3 border-b border-line py-3 last:border-b-0">
+                    <b>{e.name}</b><span className="text-sm text-muted">{exCount.get(e.id)} אימונים</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         </div>
 
