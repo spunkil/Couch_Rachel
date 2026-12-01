@@ -41,10 +41,10 @@ export default async function ClientsPage() {
               <span className="flex size-10 items-center justify-center rounded-full bg-soft font-bold text-dark">
                 {c.full_name.trim().slice(0, 1)}
               </span>
-              <div className="min-w-40 flex-1">
+              <Link href={`/clients/${c.id}`} className="min-w-40 flex-1">
                 <b>{c.full_name}</b>
                 <div className="text-sm text-muted">{c.goals ?? "ללא מטרה מוגדרת"}</div>
-              </div>
+              </Link>
               <span className="text-sm text-muted" dir="ltr">{c.phone ?? c.email ?? ""}</span>
               <span className="rounded-full bg-soft px-3 py-0.5 text-xs font-semibold text-dark">
                 {statusLabel[c.status as keyof typeof statusLabel]}
