@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireCoach } from "@/lib/coach";
 import { CoachShell } from "@/components/Shell";
-import { cancelScheduled, createProgram, scheduleWorkout, updateScheduled } from "./actions";
+import { cancelScheduled, createProgram, scheduleWorkout, updateContact, updateScheduled } from "./actions";
 
 export const instant = false;
 
@@ -46,6 +46,19 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/c
 
       <div className="mt-8 flex flex-wrap items-start gap-6">
         <div className="flex min-w-0 flex-[2_1_440px] flex-col gap-6">
+          <section className="rounded-2xl border border-line bg-card p-6">
+            <h2 className="text-lg font-bold">פרטי קשר וכניסה</h2>
+            <form action={updateContact} className="mt-3 flex flex-wrap items-end gap-3">
+              <input type="hidden" name="cid" value={id} />
+              <label className="flex min-w-48 flex-1 flex-col gap-1 text-sm text-muted">מייל (לכניסת המתאמן)
+                <input name="email" type="email" dir="ltr" defaultValue={c.email ?? ""} className={input} /></label>
+              <label className="flex min-w-40 flex-col gap-1 text-sm text-muted">טלפון
+                <input name="phone" type="tel" dir="ltr" defaultValue={c.phone ?? ""} className={input} /></label>
+              <button className="min-h-11 rounded-xl border border-line px-5 font-semibold">שמירה</button>
+            </form>
+            <p className="mt-2 text-xs text-muted">{c.user_id ? "המתאמן כבר מחובר לכרטיס." : "המתאמן יתחבר לכרטיס אוטומטית כשיירשם עם המייל הזה."}</p>
+          </section>
+
           <section className="rounded-2xl border border-line bg-card p-6">
             <h2 className="text-lg font-bold">תוכנית פעילה</h2>
             {program ? (

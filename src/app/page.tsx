@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createWorkspace, signOut } from "./actions";
 import { CoachShell } from "@/components/Shell";
+import { ClientHome } from "@/components/ClientHome";
 
 export const instant = false; // דף אישי: תמיד דינמי
 
@@ -53,7 +54,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </section>
         {(count ?? 0) === 0 && (
           <p className="mt-6 rounded-2xl border border-dashed border-muted p-6 text-muted">
-            עוד אין מתאמנים. עבור ל"המתאמנים שלי" כדי להוסיף את הראשון.
+            עוד אין מתאמנים. עבור ל&quot;המתאמנים שלי&quot; כדי להוסיף את הראשון.
           </p>
         )}
       </CoachShell>
@@ -64,13 +65,8 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   await supabase.rpc("claim_client_profile");
   const { data: client } = await supabase.from("clients").select("id, full_name").maybeSingle();
   if (client) {
-    return (
-      <main className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
-        <h1 className="text-2xl font-bold">שלום, {client.full_name}</h1>
-        <p className="text-muted">מסך המתאמן ייבנה בשלב הבא.</p>
-        <form action={signOut}><button className="min-h-11 font-semibold text-dark">התנתקות</button></form>
-      </main>
-    );
+    const { error: homeError } = await searchParams;
+    return <ClientHome supabase={supabase} client={client} error={typeof homeError === "string" ? homeError : undefined} />;
   }
 
   // משתמש חדש בלי סביבה ובלי כרטיס

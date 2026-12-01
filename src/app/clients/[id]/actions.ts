@@ -71,3 +71,13 @@ export async function cancelScheduled(formData: FormData) {
     .eq("status", "planned");
   back(str(formData, "cid"));
 }
+
+export async function updateContact(formData: FormData) {
+  const { supabase } = await requireCoach();
+  const cid = str(formData, "cid");
+  await supabase
+    .from("clients")
+    .update({ email: str(formData, "email").toLowerCase() || null, phone: str(formData, "phone") || null })
+    .eq("id", cid);
+  back(cid);
+}
