@@ -6,21 +6,21 @@ export const instant = false;
 
 const statusLabel = { active: "פעיל", paused: "מושהה", archived: "בארכיון" } as const;
 
-export default async function ClientsPage() {
+export default async function ClientsPage({ searchParams }: PageProps<"/clients">) {
+  const sp = await searchParams;
+  const showArchived = sp.arch === "1";
   const { supabase, workspace, userName } = await requireCoach();
-  const { data: clients, error } = await supabase
-    .from("clients")
-    .select("id, full_name, goals, status, phone, email, user_id, joined_at")
-    .neq("status", "archived")
-    .order("full_name");
+  const base = supabase.from("clients").select("id, full_name, goals, status, phone, email, user_id, joined_at");
+  const { data: clients, error } = await (showArchived ? base.eq("status", "archived") : base.neq("status", "archived")).order("full_name");
 
   return (
     <CoachShell workspace={workspace} userName={userName} active="clients">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold">המתאמנים שלי</h1>
-          <p className="mt-1 text-sm text-muted">{clients?.length ?? 0} מתאמנים</p>
+          <p className="mt-1 text-sm text-muted">{clients?.length ?? 0} מתאמנים{showArchived ? " בארכיון" : ""}</p>
         </div>
+        <Link href={showArchived ? "/clients" : "/clients?arch=1"} className="inline-flex min-h-11 items-center px-2 text-sm text-muted">{showArchived ? "חזרה לפעילים" : "הצגת ארכיון"}</Link>
         <Link href="/clients/new" className="inline-flex min-h-11 items-center rounded-xl bg-dark px-5 font-semibold text-white">
           + הוספת מתאמן
         </Link>

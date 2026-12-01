@@ -30,7 +30,7 @@ export default async function WorkoutEditor({ params }: PageProps<"/workouts/[id
   const { id } = await params;
   const { supabase, workspace, userName } = await requireCoach();
 
-  const { data: t } = await supabase.from("workout_templates").select("id, name").eq("id", id).maybeSingle();
+  const { data: t } = await supabase.from("workout_templates").select("id, name, description").eq("id", id).maybeSingle();
   if (!t) notFound();
 
   const [{ data: sections }, { data: bank }] = await Promise.all([
@@ -49,7 +49,9 @@ export default async function WorkoutEditor({ params }: PageProps<"/workouts/[id
         <input type="hidden" name="tid" value={t.id} />
         <label className="sr-only" htmlFor="tname">שם האימון</label>
         <input id="tname" name="name" defaultValue={t.name} className="min-h-12 min-w-64 flex-1 rounded-xl border border-transparent bg-transparent px-2 text-3xl font-bold outline-none hover:border-line focus:border-dark" />
-        <button className="min-h-10 rounded-lg border border-line bg-card px-4 text-sm font-semibold">שמירת שם</button>
+        <label className="sr-only" htmlFor="tdesc">תיאור האימון</label>
+        <input id="tdesc" name="description" defaultValue={t.description ?? ""} placeholder="תיאור קצר (אופציונלי)" className="min-h-10 min-w-64 flex-1 basis-full rounded-lg border border-line bg-card px-3 text-sm outline-none focus:border-dark" />
+        <button className="min-h-10 rounded-lg border border-line bg-card px-4 text-sm font-semibold">שמירת שם ותיאור</button>
       </form>
       <p className="mt-1 text-sm text-muted">כל שינוי נשמר מיד בלחיצה על &quot;שמירה&quot; בשורה, ושינוי באימון לא משנה אימונים שכבר בוצעו.</p>
 

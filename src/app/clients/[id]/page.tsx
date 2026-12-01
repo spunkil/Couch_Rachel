@@ -49,7 +49,10 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/c
   return (
     <CoachShell workspace={workspace} userName={userName} active="clients">
       <Link href="/clients" className="text-sm text-muted">→ חזרה לכל המתאמנים</Link>
-      <h1 className="mt-2 text-3xl font-bold">{c.full_name}</h1>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold">{c.full_name}</h1>
+        <Link href={`/clients/${id}/edit`} className="inline-flex min-h-11 items-center rounded-xl border border-line bg-card px-5 text-sm font-semibold">עריכת פרופיל</Link>
+      </div>
       <p className="mt-1 text-sm text-muted" dir="ltr" style={{ textAlign: "start" }}>{[c.phone, c.email].filter(Boolean).join(" · ")}</p>
 
       {error && <p role="alert" className="mt-4 rounded-xl bg-warn-bg p-4 text-warn">

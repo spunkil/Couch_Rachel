@@ -39,7 +39,7 @@ export async function renameTemplate(formData: FormData) {
   const { supabase } = await requireCoach();
   const tid = str(formData, "tid");
   const name = str(formData, "name");
-  if (name) await supabase.from("workout_templates").update({ name }).eq("id", tid);
+  if (name) await supabase.from("workout_templates").update({ name, description: str(formData, "description") || null }).eq("id", tid);
   back(tid);
 }
 

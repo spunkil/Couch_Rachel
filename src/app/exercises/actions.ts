@@ -43,6 +43,54 @@ export async function archiveExercise(formData: FormData) {
   revalidatePath("/exercises");
 }
 
+export async function updateExercise(formData: FormData) {
+  const { supabase } = await requireCoach();
+  const id = String(formData.get("id"));
+  const name = text(formData, "name");
+  if (!name) redirect(`/exercises/${id}/edit?error=name`);
+  const measure = String(formData.get("measure_type")) as MeasureType;
+  const { error } = await supabase.from("exercises").update({
+    name,
+    category: text(formData, "category"),
+    muscle_groups: list(text(formData, "muscle_groups")),
+    equipment: list(text(formData, "equipment")),
+    description: text(formData, "description"),
+    instructions: text(formData, "instructions"),
+    cues: text(formData, "cues"),
+    measure_type: measure in measureLabels ? measure : "strength",
+  }).eq("id", id);
+  if (error) redirect(`/exercises/${id}/edit?error=${error.code === "23505" ? "dup" : encodeURIComponent(error.message)}`);
+  redirect("/exercises");
+}
+
+export async function restoreExercise(formData: FormData) {
+  const { supabase } = await requireCoach();
+  await supabase.from("exercises").update({ archived_at: null }).eq("id", String(formData.get("id")));
+  revalidatePath("/exercises");
+}
+
+// חלופות הן הדדיות: שמירה בשני הכיוונים
+export async function addAlternative(formData: FormData) {
+  const { supabase } = await requireCoach();
+  const id = String(formData.get("id"));
+  const alt = String(formData.get("alternative_id") ?? "");
+  if (alt && alt !== id) {
+    await supabase.from("exercise_alternatives").upsert(
+      [{ exercise_id: id, alternative_id: alt }, { exercise_id: alt, alternative_id: id }],
+      { onConflict: "exercise_id,alternative_id", ignoreDuplicates: true },
+    );
+  }
+  revalidatePath(`/exercises/${id}/edit`);
+}
+
+export async function removeAlternative(formData: FormData) {
+  const { supabase } = await requireCoach();
+  const id = String(formData.get("id"));
+  const alt = String(formData.get("alternative_id"));
+  await supabase.from("exercise_alternatives").delete().or(`and(exercise_id.eq.${id},alternative_id.eq.${alt}),and(exercise_id.eq.${alt},alternative_id.eq.${id})`);
+  revalidatePath(`/exercises/${id}/edit`);
+}
+
 const starter: { name: string; category: string; muscle_groups: string[]; equipment: string[]; measure_type: MeasureType }[] = [
   { name: "סקוואט", category: "רגליים", muscle_groups: ["ירכיים", "ישבן"], equipment: ["מוט"], measure_type: "strength" },
   { name: "דדליפט רומני", category: "רגליים", muscle_groups: ["המסטרינג", "גב תחתון"], equipment: ["מוט"], measure_type: "strength" },
