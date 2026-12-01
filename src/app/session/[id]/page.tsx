@@ -41,8 +41,12 @@ export default async function SessionPage({ params }: PageProps<"/session/[id]">
     (extra ?? []).forEach((b) => known.set(b.id, b));
   }
 
+  const { data: coachRow } = await supabase.from("coach_members").select("id").eq("role", "coach").limit(1);
+  const backHref = coachRow && coachRow.length ? "/me" : "/";
+
   return (
     <SessionRunner
+      backHref={backHref}
       userId={user.id}
       session={{ id: session.id, name: session.name, status: session.status, clientId: session.client_id }}
       exercises={(exs ?? []) as ExRow[]}

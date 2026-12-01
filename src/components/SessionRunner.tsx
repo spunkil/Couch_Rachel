@@ -83,6 +83,7 @@ function lastLine(last: LastSet[], fields: Field[]): string | null {
 
 export function SessionRunner(props: {
   userId: string;
+  backHref: string;
   session: { id: string; name: string; status: string; clientId: string };
   exercises: ExRow[];
   sets: SetRow[];
@@ -264,7 +265,7 @@ export function SessionRunner(props: {
       sb.from("workout_sessions").update({ status: anyPartial ? "partial" : "completed", ended_at: new Date().toISOString() }).eq("id", session.id),
     );
     if (!res.error) {
-      router.push("/");
+      router.push(props.backHref);
       router.refresh();
     }
   }
@@ -276,7 +277,7 @@ export function SessionRunner(props: {
     <div className="mx-auto flex min-h-screen w-full max-w-xl flex-col bg-bg">
       <header className="sticky top-0 z-10 bg-dark p-5 pb-4 text-white">
         <div className="flex items-center justify-between">
-          <Link href="/" aria-label="חזרה למסך הבית" className="-m-2 flex size-11 items-center justify-center text-xl">→</Link>
+          <Link href={props.backHref} aria-label="חזרה למסך הבית" className="-m-2 flex size-11 items-center justify-center text-xl">→</Link>
           <span role="status" className={`text-xs font-semibold ${save === "error" ? "text-warn-bg" : "text-soft"}`}>{saveText}</span>
         </div>
         <h1 className="mt-1 text-2xl font-bold">{session.name}</h1>

@@ -41,7 +41,8 @@ export function CoachShell({
             );
           })}
         </nav>
-        <form action={signOut} className="mt-auto">
+        <Link href="/me" className="mt-auto block rounded-xl px-4 py-3 text-sm text-muted">תצוגת מתאמן (לבדיקה)</Link>
+        <form action={signOut}>
           <button className="min-h-11 text-sm font-semibold text-muted">התנתקות</button>
         </form>
       </aside>
