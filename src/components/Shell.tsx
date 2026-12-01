@@ -4,7 +4,7 @@ import { signOut } from "@/app/actions";
 const nav = [
   { key: "home", label: "סקירה כללית", href: "/" },
   { key: "clients", label: "המתאמנים שלי", href: "/clients" },
-  { key: "workouts", label: "אימונים ותוכניות" },
+  { key: "workouts", label: "אימונים ותוכניות", href: "/workouts" },
   { key: "exercises", label: "בנק תרגילים", href: "/exercises" },
 ];
 
