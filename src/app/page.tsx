@@ -64,7 +64,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   }
 
   // משתמש חדש בלי סביבה ובלי כרטיס
-  const { error } = await searchParams;
+  const { error, detail } = await searchParams;
   return (
     <main className="flex flex-1 items-center justify-center p-6">
       <form action={createWorkspace} className="flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-line bg-card p-8">
@@ -74,7 +74,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           שם הסביבה
           <input name="name" required defaultValue="CoachOS" className="min-h-12 rounded-xl border border-line px-4 text-base text-ink outline-none focus:border-dark" />
         </label>
-        {error && <p role="alert" className="rounded-xl bg-warn-bg px-4 py-3 text-sm text-warn">לא הצלחנו ליצור את הסביבה. נסה שוב.</p>}
+        {error && <p role="alert" className="rounded-xl bg-warn-bg px-4 py-3 text-sm text-warn">לא הצלחנו ליצור את הסביבה. נסה שוב.{typeof detail === "string" && <code dir="ltr" className="mt-2 block break-words text-xs">{detail}</code>}</p>}
         <button className="min-h-12 rounded-xl bg-dark font-bold text-white">יצירה</button>
         <button formAction={signOut} className="min-h-11 text-sm font-semibold text-muted">התנתקות</button>
       </form>

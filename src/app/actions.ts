@@ -14,6 +14,6 @@ export async function createWorkspace(formData: FormData) {
   if (!name) redirect("/?error=name");
   const supabase = await createClient();
   const { error } = await supabase.rpc("create_coach_workspace", { p_name: name });
-  if (error) redirect("/?error=create");
+  if (error) redirect(`/?error=create&detail=${encodeURIComponent(error.message)}`);
   redirect("/");
 }
