@@ -16,11 +16,21 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     (user.user_metadata?.full_name as string | undefined) || user.email?.split("@")[0] || "";
 
   // מאמנת
-  const { data: member } = await supabase
+  const { data: member, error: memberError } = await supabase
     .from("coach_members")
     .select("coach_id, coaches(name)")
     .eq("role", "coach")
     .maybeSingle();
+
+  if (memberError) {
+    return (
+      <main className="flex flex-1 items-center justify-center p-6">
+        <p role="alert" className="max-w-md rounded-2xl bg-warn-bg p-6 text-warn">
+          שגיאה בטעינת הנתונים. <code dir="ltr" className="mt-2 block break-words text-xs">{memberError.message}</code>
+        </p>
+      </main>
+    );
+  }
 
   if (member) {
     const workspace = (member.coaches as unknown as { name: string } | null)?.name ?? "";
