@@ -53,7 +53,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </section>
         {(count ?? 0) === 0 && (
           <p className="mt-6 rounded-2xl border border-dashed border-muted p-6 text-muted">
-            עוד אין מתאמנים. בשלב הבא נוסיף את מסך יצירת המתאמן.
+            עוד אין מתאמנים. עבור ל"המתאמנים שלי" כדי להוסיף את הראשון.
           </p>
         )}
       </CoachShell>

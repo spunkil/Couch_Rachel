@@ -1,13 +1,24 @@
+import Link from "next/link";
 import { signOut } from "@/app/actions";
 
 const nav = [
-  { label: "סקירה כללית", active: true },
-  { label: "המתאמנים שלי" },
-  { label: "אימונים ותוכניות" },
-  { label: "בנק תרגילים" },
+  { key: "home", label: "סקירה כללית", href: "/" },
+  { key: "clients", label: "המתאמנים שלי", href: "/clients" },
+  { key: "workouts", label: "אימונים ותוכניות" },
+  { key: "exercises", label: "בנק תרגילים" },
 ];
 
-export function CoachShell({ workspace, userName, children }: { workspace: string; userName: string; children: React.ReactNode }) {
+export function CoachShell({
+  workspace,
+  userName,
+  active = "home",
+  children,
+}: {
+  workspace: string;
+  userName: string;
+  active?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="flex min-h-screen flex-1 flex-wrap bg-bg">
       <aside className="flex min-w-56 flex-1 basis-60 flex-col gap-6 border-e border-line bg-card p-6 md:max-w-64">
@@ -17,15 +28,18 @@ export function CoachShell({ workspace, userName, children }: { workspace: strin
           <span className="text-xs text-muted">{workspace}</span>
         </div>
         <nav aria-label="ניווט ראשי" className="flex flex-col gap-1">
-          {nav.map((n) => (
-            <span
-              key={n.label}
-              aria-current={n.active ? "page" : undefined}
-              className={`rounded-xl px-4 py-3 text-[15px] ${n.active ? "bg-soft font-bold text-dark" : "text-muted"}`}
-            >
-              {n.label}
-            </span>
-          ))}
+          {nav.map((n) => {
+            const cls = `block rounded-xl px-4 py-3 text-[15px] ${n.key === active ? "bg-soft font-bold text-dark" : "text-muted"}`;
+            return n.href ? (
+              <Link key={n.key} href={n.href} aria-current={n.key === active ? "page" : undefined} className={cls}>
+                {n.label}
+              </Link>
+            ) : (
+              <span key={n.key} className={`${cls} opacity-60`} title="בקרוב">
+                {n.label}
+              </span>
+            );
+          })}
         </nav>
         <form action={signOut} className="mt-auto">
           <button className="min-h-11 text-sm font-semibold text-muted">התנתקות</button>
