@@ -38,7 +38,13 @@ export default function LoginPage() {
         },
       });
       if (error) {
-        setMessage({ text: "ההרשמה נכשלה. בדוק את המייל ושהסיסמה באורך 6 תווים לפחות.", error: true });
+        const notInvited = /database error|not_invited/i.test(error.message);
+        setMessage({
+          text: notInvited
+            ? "המייל הזה לא רשום במערכת. בקש מהמאמנת להוסיף אותו, ואז נסה שוב."
+            : "ההרשמה נכשלה. בדוק את המייל ושהסיסמה באורך 6 תווים לפחות.",
+          error: true,
+        });
       } else if (data.session) {
         router.push("/");
         router.refresh();

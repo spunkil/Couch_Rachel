@@ -23,6 +23,11 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     .eq("role", "coach")
     .maybeSingle();
 
+  if (!member && !memberError) {
+    const { data: claimed } = await supabase.rpc("claim_coach_invite");
+    if (typeof claimed === "number" && claimed > 0) redirect("/");
+  }
+
   if (memberError) {
     return (
       <main className="flex flex-1 items-center justify-center p-6">

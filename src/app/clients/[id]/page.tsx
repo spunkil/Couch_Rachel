@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { requireCoach } from "@/lib/coach";
 import { CoachShell } from "@/components/Shell";
@@ -35,6 +36,9 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/c
     ? await supabase.from("exercises").select("id, name").in("id", [...exCount.keys()]).order("name")
     : { data: [] as { id: string; name: string }[] };
   const program = programs?.[0];
+  const h = await headers();
+  const origin = `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}`;
+  const inviteText = `היי ${c.full_name.split(" ")[0]}, הוספתי אותך ל-CoachOS לניהול האימונים שלך. היכנס לכאן: ${origin}/login ולחץ "הרשמה" עם המייל ${c.email ?? ""}. אחרי אימות המייל תראה את האימון שלך.`;
 
   const details = [
     ["מטרות", c.goals], ["ניסיון", c.experience], ["רמת כושר", c.fitness_level],
@@ -64,7 +68,14 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/c
                 <input name="phone" type="tel" dir="ltr" defaultValue={c.phone ?? ""} className={input} /></label>
               <button className="min-h-11 rounded-xl border border-line px-5 font-semibold">שמירה</button>
             </form>
-            <p className="mt-2 text-xs text-muted">{c.user_id ? "המתאמן כבר מחובר לכרטיס." : "המתאמן יתחבר לכרטיס אוטומטית כשיירשם עם המייל הזה."}</p>
+            {!c.user_id && c.email && (
+              <div className="mt-3 rounded-xl bg-bg p-3">
+                <p className="text-sm font-semibold">הזמנה למתאמן</p>
+                <textarea readOnly rows={3} value={inviteText} className="mt-2 w-full rounded-lg border border-line bg-card p-2 text-sm" aria-label="נוסח הזמנה" />
+                <a href={`https://wa.me/?text=${encodeURIComponent(inviteText)}`} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-11 items-center rounded-xl bg-soft px-4 text-sm font-semibold text-dark">שליחה ב-WhatsApp</a>
+              </div>
+            )}
+            <p className="mt-2 text-xs text-muted">{c.user_id ? "המתאמן כבר מחובר לכרטיס." : "רק מייל שנשמר כאן יכול להירשם. אחרי ההרשמה הכרטיס מתחבר אליו אוטומטית."}</p>
           </section>
 
           <section className="rounded-2xl border border-line bg-card p-6">

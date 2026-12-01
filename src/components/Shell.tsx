@@ -6,6 +6,7 @@ const nav = [
   { key: "clients", label: "המתאמנים שלי", href: "/clients" },
   { key: "workouts", label: "אימונים ותוכניות", href: "/workouts" },
   { key: "exercises", label: "בנק תרגילים", href: "/exercises" },
+  { key: "settings", label: "הגדרות", href: "/settings" },
 ];
 
 export function CoachShell({
