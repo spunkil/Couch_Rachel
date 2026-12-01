@@ -14,7 +14,7 @@ export default async function NewExercisePage({ searchParams }: PageProps<"/exer
   return (
     <CoachShell workspace={workspace} userName={userName} active="exercises">
       <Link href="/exercises" className="text-sm text-muted">→ חזרה לבנק</Link>
-      <h1 className="mt-2 text-3xl font-bold">תרגיל חדש</h1>
+      <h1 className="mt-2 text-2xl font-bold md:text-3xl">תרגיל חדש</h1>
 
       <form action={createExercise} className="mt-8 flex max-w-2xl flex-col gap-5">
         {error && (

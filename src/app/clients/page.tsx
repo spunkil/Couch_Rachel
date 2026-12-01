@@ -17,7 +17,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/clients"
     <CoachShell workspace={workspace} userName={userName} active="clients">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">המתאמנים שלי</h1>
+          <h1 className="text-2xl font-bold md:text-3xl">המתאמנים שלי</h1>
           <p className="mt-1 text-sm text-muted">{clients?.length ?? 0} מתאמנים{showArchived ? " בארכיון" : ""}</p>
         </div>
         <Link href={showArchived ? "/clients" : "/clients?arch=1"} className="inline-flex min-h-11 items-center px-2 text-sm text-muted">{showArchived ? "חזרה לפעילים" : "הצגת ארכיון"}</Link>

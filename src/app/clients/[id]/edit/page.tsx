@@ -17,7 +17,7 @@ export default async function EditClientPage({ params, searchParams }: PageProps
   return (
     <CoachShell workspace={workspace} userName={userName} active="clients">
       <Link href={`/clients/${id}`} className="text-sm text-muted">→ חזרה ל{c.full_name}</Link>
-      <h1 className="mt-2 text-3xl font-bold">עריכת פרופיל</h1>
+      <h1 className="mt-2 text-2xl font-bold md:text-3xl">עריכת פרופיל</h1>
       <form action={updateClientProfile} className="mt-8 flex max-w-2xl flex-col gap-6">
         <input type="hidden" name="id" value={id} />
         {error && <p role="alert" className="rounded-xl bg-warn-bg p-4 text-warn">{error === "name" ? "צריך להזין שם." : <code dir="ltr">{String(error)}</code>}</p>}

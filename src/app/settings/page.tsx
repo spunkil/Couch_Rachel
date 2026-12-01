@@ -14,7 +14,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
 
   return (
     <CoachShell workspace={workspace} userName={userName} active="settings">
-      <h1 className="text-3xl font-bold">הגדרות</h1>
+      <h1 className="text-2xl font-bold md:text-3xl">הגדרות</h1>
       <section className="mt-8 max-w-2xl rounded-2xl border border-line bg-card p-6">
         <h2 className="text-lg font-bold">מאמנות בסביבה</h2>
         <p className="mt-1 text-sm text-muted">{count ?? 1} מאמנות פעילות. מאמנת שמוזמנת רואה את כל המתאמנים, התרגילים והאימונים של הסביבה.</p>

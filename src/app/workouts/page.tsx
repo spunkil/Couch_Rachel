@@ -16,7 +16,7 @@ export default async function WorkoutsPage({ searchParams }: PageProps<"/workout
 
   return (
     <CoachShell workspace={workspace} userName={userName} active="workouts">
-      <h1 className="text-3xl font-bold">תבניות אימון</h1>
+      <h1 className="text-2xl font-bold md:text-3xl">תבניות אימון</h1>
       <p className="mt-1 text-sm text-muted">אימון הוא מבנה לשימוש חוזר. אחר כך משבצים אותו למתאמן.</p>
 
       <form action={createTemplate} className="mt-6 flex flex-wrap gap-3">

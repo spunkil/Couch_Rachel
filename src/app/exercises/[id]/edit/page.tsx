@@ -27,7 +27,7 @@ export default async function EditExercisePage({ params, searchParams }: PagePro
   return (
     <CoachShell workspace={workspace} userName={userName} active="exercises">
       <Link href="/exercises" className="text-sm text-muted">→ חזרה לבנק</Link>
-      <h1 className="mt-2 text-3xl font-bold">עריכת תרגיל</h1>
+      <h1 className="mt-2 text-2xl font-bold md:text-3xl">עריכת תרגיל</h1>
       <p className="mt-1 text-sm text-muted">שינוי שם או הוראות לא משנה את ההיסטוריה של המתאמנים, והיא נשארת מקושרת לאותו תרגיל.</p>
 
       <form action={updateExercise} className="mt-8 flex max-w-2xl flex-col gap-5">

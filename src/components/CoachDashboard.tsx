@@ -72,7 +72,7 @@ export async function CoachDashboard({
 
   const hour = Number(new Date().toLocaleString("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Jerusalem" }));
   const greeting = hour < 12 ? "בוקר טוב" : hour < 18 ? "צהריים טובים" : "ערב טוב";
-  const card = "rounded-2xl border border-line bg-card p-6";
+  const card = "rounded-2xl border border-line bg-card p-4 md:p-6";
 
   const kpis = [
     { label: "מתאמנים פעילים", value: String(clients.length) },
@@ -83,14 +83,14 @@ export async function CoachDashboard({
 
   return (
     <CoachShell workspace={workspace} userName={userName} active="home">
-      <h1 className="text-3xl font-bold">{greeting}, {userName}.</h1>
+      <h1 className="text-2xl font-bold md:text-3xl">{greeting}, {userName}.</h1>
       <p className="mt-1 text-sm text-muted">הנה מה שקורה אצל המתאמנים שלך.</p>
 
-      <section aria-label="מדדים" className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+      <section aria-label="מדדים" className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         {kpis.map((k) => (
           <div key={k.label} className={card}>
             <span className="text-sm text-muted">{k.label}</span>
-            <div className="mt-1 text-4xl font-bold">{k.value}</div>
+            <div className="mt-1 text-3xl font-bold md:text-4xl">{k.value}</div>
             {k.sub && <span className="text-xs text-muted">{k.sub}</span>}
           </div>
         ))}

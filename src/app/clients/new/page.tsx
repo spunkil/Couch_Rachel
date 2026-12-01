@@ -14,7 +14,7 @@ export default async function NewClientPage({ searchParams }: PageProps<"/client
   return (
     <CoachShell workspace={workspace} userName={userName} active="clients">
       <Link href="/clients" className="text-sm text-muted">→ חזרה לרשימה</Link>
-      <h1 className="mt-2 text-3xl font-bold">מתאמן חדש</h1>
+      <h1 className="mt-2 text-2xl font-bold md:text-3xl">מתאמן חדש</h1>
 
       <form action={createClientProfile} className="mt-8 flex max-w-2xl flex-col gap-6">
         {error && (

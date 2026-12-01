@@ -56,7 +56,7 @@ export default async function ExerciseHistory({ params }: PageProps<"/clients/[i
   return (
     <CoachShell workspace={workspace} userName={userName} active="clients">
       <Link href={`/clients/${id}`} className="text-sm text-muted">→ חזרה ל{client.full_name}</Link>
-      <h1 className="mt-2 text-3xl font-bold">{ex.name}</h1>
+      <h1 className="mt-2 text-2xl font-bold md:text-3xl">{ex.name}</h1>
       <p className="mt-1 text-sm text-muted">היסטוריה של {client.full_name}, בכל האימונים</p>
 
       {rows.length === 0 && <p className="mt-8 rounded-2xl border border-dashed border-muted p-6 text-muted">עוד אין ביצועים לתרגיל הזה.</p>}

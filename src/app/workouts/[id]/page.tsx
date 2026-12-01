@@ -48,7 +48,7 @@ export default async function WorkoutEditor({ params }: PageProps<"/workouts/[id
       <form action={renameTemplate} className="mt-2 flex flex-wrap items-center gap-3">
         <input type="hidden" name="tid" value={t.id} />
         <label className="sr-only" htmlFor="tname">שם האימון</label>
-        <input id="tname" name="name" defaultValue={t.name} className="min-h-12 min-w-64 flex-1 rounded-xl border border-transparent bg-transparent px-2 text-3xl font-bold outline-none hover:border-line focus:border-dark" />
+        <input id="tname" name="name" defaultValue={t.name} className="min-h-12 min-w-64 flex-1 rounded-xl border border-transparent bg-transparent px-2 text-2xl font-bold md:text-3xl outline-none hover:border-line focus:border-dark" />
         <label className="sr-only" htmlFor="tdesc">תיאור האימון</label>
         <input id="tdesc" name="description" defaultValue={t.description ?? ""} placeholder="תיאור קצר (אופציונלי)" className="min-h-10 min-w-64 flex-1 basis-full rounded-lg border border-line bg-card px-3 text-sm outline-none focus:border-dark" />
         <button className="min-h-10 rounded-lg border border-line bg-card px-4 text-sm font-semibold">שמירת שם ותיאור</button>
