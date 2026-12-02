@@ -41,6 +41,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
           ))}
         </ul>
       </section>
+      <p className="mt-6 text-sm text-muted"><a href="/whoami" className="underline">אבחון חשבון</a> (לבדיקת תפקיד והרשאות)</p>
     </CoachShell>
   );
 }
