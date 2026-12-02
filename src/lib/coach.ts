@@ -14,6 +14,8 @@ export const requireCoach = cache(async () => {
     .from("coach_members")
     .select("coach_id, coaches(name)")
     .eq("role", "coach")
+    .eq("user_id", user.id)
+    .limit(1)
     .maybeSingle();
   if (!member) redirect("/");
 
