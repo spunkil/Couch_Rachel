@@ -1,8 +1,9 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 // מחזיר הקשר מאמנת מחוברת, או מפנה לדף הבית (שמטפל בכניסה/פתיחת סביבה)
-export async function requireCoach() {
+export const requireCoach = cache(async () => {
   const supabase = await createClient();
   const {
     data: { user },
@@ -22,4 +23,4 @@ export async function requireCoach() {
     workspace: (member.coaches as unknown as { name: string } | null)?.name ?? "",
     userName: (user.user_metadata?.full_name as string | undefined) || user.email?.split("@")[0] || "",
   };
-}
+});
