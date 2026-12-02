@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { requireCoach } from "@/lib/coach";
 import { CoachShell } from "@/components/Shell";
 import { cancelInvite, inviteCoach } from "./actions";
@@ -12,6 +13,11 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
     supabase.from("coach_members").select("id", { count: "exact", head: true }).eq("role", "coach"),
   ]);
 
+  const h = await headers();
+  const origin = `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}`;
+  const inviteText = (email: string) =>
+    `היי, הוספתי אותך כמאמנת ב-CoachOS. היכנסי לכאן: ${origin}/login ולחצי "הרשמה" עם המייל ${email}. אחרי אימות המייל תיכנסי לסביבת העבודה.`;
+
   return (
     <CoachShell workspace={workspace} userName={userName} active="settings">
       <h1 className="text-2xl font-bold md:text-3xl">הגדרות</h1>
@@ -25,14 +31,20 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
           <button className="min-h-12 rounded-xl bg-dark px-6 font-bold text-white">הוספת מאמנת</button>
         </form>
         {error && <p role="alert" className="mt-3 rounded-xl bg-warn-bg p-3 text-sm text-warn">{error === "email" ? "מייל לא תקין." : error === "dup" ? "המייל הזה כבר הוזמן." : <code dir="ltr">{String(error)}</code>}</p>}
-        <p className="mt-3 text-xs text-muted">אחרי ההוספה היא נרשמת בכתובת האתר עם המייל הזה ומאשרת אותו, ומצטרפת אוטומטית.</p>
+        <p className="mt-3 text-sm text-muted">ההוספה מאשרת למייל הזה להירשם, והיא <b>לא שולחת הודעה בעצמה</b>. אחרי ההוספה שלח לה את ההזמנה בכפתורים שמופיעים ברשימה, והיא נרשמת ומצטרפת אוטומטית.</p>
 
         <ul className="mt-4">
           {(invites ?? []).map((i) => (
             <li key={i.id} className="flex min-h-12 items-center justify-between gap-3 border-t border-line py-2">
               <span dir="ltr" className="text-sm">{i.email}</span>
-              <span className="flex items-center gap-3 text-sm text-muted">
+              <span className="flex flex-wrap items-center gap-2 text-sm text-muted">
                 {i.claimed_at ? "הצטרפה" : "ממתינה להרשמה"}
+                {!i.claimed_at && (
+                  <>
+                    <a href={`https://wa.me/?text=${encodeURIComponent(inviteText(i.email))}`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-lg bg-soft px-3 font-semibold text-dark">שליחה ב-WhatsApp</a>
+                    <a href={`mailto:${i.email}?subject=${encodeURIComponent("הזמנה ל-CoachOS")}&body=${encodeURIComponent(inviteText(i.email))}`} className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 font-semibold text-ink">שליחה במייל</a>
+                  </>
+                )}
                 {!i.claimed_at && (
                   <form action={cancelInvite}><input type="hidden" name="id" value={i.id} /><button className="min-h-11 px-2">ביטול</button></form>
                 )}

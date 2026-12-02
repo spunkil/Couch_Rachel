@@ -76,6 +76,7 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/c
                 <p className="text-sm font-semibold">הזמנה למתאמן</p>
                 <textarea readOnly rows={3} value={inviteText} className="mt-2 w-full rounded-lg border border-line bg-card p-2 text-sm" aria-label="נוסח הזמנה" />
                 <a href={`https://wa.me/?text=${encodeURIComponent(inviteText)}`} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-11 items-center rounded-xl bg-soft px-4 text-sm font-semibold text-dark">שליחה ב-WhatsApp</a>
+                <a href={`mailto:${c.email}?subject=${encodeURIComponent("הזמנה ל-CoachOS")}&body=${encodeURIComponent(inviteText)}`} className="mr-2 mt-2 inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold">שליחה במייל</a>
               </div>
             )}
             <p className="mt-2 text-xs text-muted">{c.user_id ? "המתאמן כבר מחובר לכרטיס." : "רק מייל שנשמר כאן יכול להירשם. אחרי ההרשמה הכרטיס מתחבר אליו אוטומטית."}</p>
