@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { Logo } from "@/components/Logo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -62,7 +63,7 @@ export default function LoginPage() {
   return (
     <main className="flex flex-1 items-center justify-center p-6">
       <form onSubmit={submit} className="flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-line bg-card p-8">
-        <span className="self-start rounded-xl bg-dark px-3 py-1.5 text-lg font-extrabold text-soft">coachOS</span>
+        <Logo />
         <h1 className="text-2xl font-bold">{mode === "signin" ? "כניסה" : "הרשמה"}</h1>
 
         {mode === "signup" && (

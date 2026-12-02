@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 /* ערכות צבעים: מתחלפות לפי data-theme על <html> */
-:root,
 [data-theme="forest"] {
   --dark: #1f4d3a; --soft: #d8e8b2; --bg: #f4f4ee; --card: #ffffff;
   --ink: #16221c; --muted: #5c6860; --line: #e4e6dc; --warn-bg: #fbe6d8; --warn: #9a4a1f;
@@ -14,9 +13,10 @@
   --dark: #3d2f2a; --soft: #f1d6c4; --bg: #f8f3ee; --card: #ffffff;
   --ink: #231a16; --muted: #6a5b53; --line: #eadfd6; --warn-bg: #f6e3a8; --warn: #6e5000;
 }
+:root,
 [data-theme="joy"] {
-  --dark: #6a2c9e; --soft: #ffc3e3; --bg: #fff5fa; --card: #ffffff;
-  --ink: #2a1038; --muted: #6b5578; --line: #f2ddea; --warn-bg: #ffe9a8; --warn: #6b4a00;
+  --dark: #7a2fb5; --soft: #ffd3ea; --bg: #fff7fb; --card: #ffffff;
+  --ink: #2a1038; --muted: #6b5578; --line: #f4e0ec; --warn-bg: #ffe9a8; --warn: #6b4a00;
 }
 
 @theme inline {

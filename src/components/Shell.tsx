@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { signOut } from "@/app/actions";
+import { Logo } from "@/components/Logo";
 
 type Item = { key: string; label: string; href: string; icon: React.ReactNode };
 
@@ -47,7 +48,7 @@ export function CoachShell({
     <div className="flex min-h-screen flex-1 bg-bg">
       {/* מחשב: סרגל צד */}
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col gap-6 border-e border-line bg-card p-6 md:flex">
-        <span className="self-start rounded-xl bg-dark px-3 py-1.5 text-lg font-extrabold text-soft">coachOS</span>
+        <Logo />
         <div className="rounded-2xl bg-bg p-3">
           <b className="block text-sm">{userName}</b>
           <span className="text-xs text-muted">{workspace}</span>
@@ -64,7 +65,7 @@ export function CoachShell({
       <div className="flex min-w-0 flex-1 flex-col">
         {/* נייד: סרגל עליון קומפקטי */}
         <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-card/95 px-5 py-3 backdrop-blur md:hidden">
-          <span className="rounded-lg bg-dark px-2.5 py-1 text-base font-extrabold text-soft">coachOS</span>
+          <Logo size={30} />
           <span className="text-sm text-muted">{userName}</span>
         </header>
 
