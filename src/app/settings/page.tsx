@@ -53,10 +53,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
           ))}
         </ul>
       </section>
-      <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-        <a href="/settings/activity" className="inline-flex min-h-11 items-center underline">יומן פעילות</a>
-        <a href="/whoami" className="inline-flex min-h-11 items-center underline">אבחון חשבון</a>
-      </p>
+      <p className="mt-6 text-sm text-muted"><a href="/whoami" className="underline">אבחון חשבון</a> (לבדיקת תפקיד והרשאות)</p>
     </CoachShell>
   );
 }
