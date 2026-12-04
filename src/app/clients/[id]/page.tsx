@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { requireCoach } from "@/lib/coach";
 import { CoachShell } from "@/components/Shell";
 import { sessionStatusLabels } from "@/lib/session-meta";
-import { cancelScheduled, createProgram, scheduleWorkout, updateContact, updateScheduled } from "./actions";
+import { adminEnabled } from "@/lib/supabase/admin";
+import { cancelScheduled, createProgram, emailClientInvite, scheduleWorkout, updateContact, updateScheduled } from "./actions";
 
 export const instant = false;
 
@@ -16,7 +17,7 @@ const input = "min-h-11 rounded-xl border border-line bg-card px-3 outline-none 
 
 export default async function ClientPage({ params, searchParams }: PageProps<"/clients/[id]">) {
   const { id } = await params;
-  const { error } = await searchParams;
+  const { error, sent } = await searchParams;
   const { supabase, workspace, userName } = await requireCoach();
 
   const { data: c } = await supabase.from("clients").select("*").eq("id", id).maybeSingle();
@@ -55,8 +56,9 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/c
       </div>
       <p className="mt-1 text-sm text-muted" dir="ltr" style={{ textAlign: "start" }}>{[c.phone, c.email].filter(Boolean).join(" · ")}</p>
 
+      {sent && <p role="status" className="mt-4 rounded-xl bg-soft p-4 text-dark">נשלח מייל הזמנה למתאמן.</p>}
       {error && <p role="alert" className="mt-4 rounded-xl bg-warn-bg p-4 text-warn">
-        {error === "template" ? "צריך לבחור אימון." : error === "program" ? "צריך להזין שם לתוכנית." : <code dir="ltr">{String(error)}</code>}
+        {error === "template" ? "צריך לבחור אימון." : error === "noemail" ? "אין מייל בכרטיס." : error === "registered" ? "המייל הזה כבר רשום במערכת, והמתאמן יכול להתחבר." : error === "disabled" ? "שליחת מייל עדיין לא הוגדרה. אפשר לשלוח ב-WhatsApp." : error === "program" ? "צריך להזין שם לתוכנית." : <code dir="ltr">{String(error)}</code>}
       </p>}
 
       <div className="mt-8 flex flex-wrap items-start gap-6">
@@ -74,6 +76,9 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/c
             {!c.user_id && c.email && (
               <div className="mt-3 rounded-xl bg-bg p-3">
                 <p className="text-sm font-semibold">הזמנה למתאמן</p>
+                {adminEnabled() && (
+                  <form action={emailClientInvite} className="mt-2"><input type="hidden" name="cid" value={id} /><button className="min-h-11 rounded-xl bg-dark px-4 text-sm font-semibold text-white">שליחת מייל הזמנה</button></form>
+                )}
                 <textarea readOnly rows={3} value={inviteText} className="mt-2 w-full rounded-lg border border-line bg-card p-2 text-sm" aria-label="נוסח הזמנה" />
                 <a href={`https://wa.me/?text=${encodeURIComponent(inviteText)}`} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-11 items-center rounded-xl bg-soft px-4 text-sm font-semibold text-dark">שליחה ב-WhatsApp</a>
                 <a href={`mailto:${c.email}?subject=${encodeURIComponent("הזמנה ל-CoachOS")}&body=${encodeURIComponent(inviteText)}`} className="mr-2 mt-2 inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold">שליחה במייל</a>

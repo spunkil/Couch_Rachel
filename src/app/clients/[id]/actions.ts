@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireCoach } from "@/lib/coach";
+import { sendInviteEmail } from "@/lib/invite";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const back = (cid: string) => revalidatePath(`/clients/${cid}`);
@@ -80,4 +81,14 @@ export async function updateContact(formData: FormData) {
     .update({ email: str(formData, "email").toLowerCase() || null, phone: str(formData, "phone") || null })
     .eq("id", cid);
   back(cid);
+}
+
+export async function emailClientInvite(formData: FormData) {
+  const { supabase } = await requireCoach();
+  const cid = str(formData, "cid");
+  const { data: c } = await supabase.from("clients").select("email").eq("id", cid).maybeSingle();
+  if (!c?.email) redirect(`/clients/${cid}?error=noemail`);
+  const res = await sendInviteEmail(c.email);
+  if (res.ok) redirect(`/clients/${cid}?sent=1`);
+  redirect(`/clients/${cid}?error=${res.reason === "exists" ? "registered" : res.reason === "disabled" ? "disabled" : encodeURIComponent(res.message ?? "send")}`);
 }
